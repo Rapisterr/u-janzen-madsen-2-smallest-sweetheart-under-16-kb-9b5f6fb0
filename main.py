@@ -1,8 +1,9 @@
 import json,os,re
 M="happy yay sad hug tired nap anxious safe angry vent excited hype lonely alone bored game".split()
 def w(s):return re.findall(r'[^\W_]+',s)
-f=os.listdir('/input')[0]
-c=json.load(open('/input/'+f))
+I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+f=os.listdir(I)[0]
+c=json.load(open(I+'/'+f))
 s=c['message']
 g={x.lower()for x in w(s)if len(x)>2}
 r=[]
@@ -20,4 +21,4 @@ for y in dict.fromkeys(x for x in w(s)if x!='I'and x[0].isupper()):
  if len(e[-1])+len(y)>99:e.append(y)
  else:e[-1]=(e[-1]+' '+y).strip()
 if not e[0]:e.pop(0)
-open('/output/'+f[:-3]+'.out','w').write(json.dumps({'reply':p,'remember':e}))
+open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':p,'remember':e}))
